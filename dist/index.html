@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./output.css">
+    <!-- npx @tailwindcss/cli -i ./src/input.css -o ./dist/output.css --watch -->
+</head>
+
+<body>
+    <!-- navigation start -->
+    <nav class="bg-neutral-primary fixed w-full z-20 top-0 start-0 border-b border-default py-3 px-3">
+        <div class="border rounded-3xl border-gray-200 max-w-screen-xl flex flex-wrap items-center justify-between mx-auto py-1 px-3">
+            <a href="#" class="flex items-center space-x-3 rtl:space-x-reverse">
+                <img src="https://flowbite.com/docs/images/logo.svg" class="h-7" alt="Flowbite Logo">
+                <span class="self-center text-xl text-heading font-semibold whitespace-nowrap">Rhythm
+            </a>
+            <div class="flex md:order-2 space-x-3 md:space-x-0 rtl:space-x-reverse">
+                <button type="button"
+                    class="text-white bg-indigo-500 hover:bg-indigo-700 box-border border border-transparent focus:ring-4 focus:ring-brand-medium shadow-xs font-medium leading-5 rounded-3xl text-sm px-3 py-2 focus:outline-none">
+                    Join Us</button>
+                <button data-collapse-toggle="navbar-sticky" type="button"
+                    class="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-body rounded-base md:hidden hover:bg-neutral-secondary-soft hover:text-heading focus:outline-none focus:ring-2 focus:ring-neutral-tertiary"
+                    aria-controls="navbar-sticky" aria-expanded="false">
+                    <span class="sr-only">Open main menu</span>
+                    <svg class="w-6 h-6" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                        fill="none" viewBox="0 0 24 24">
+                        <path stroke="currentColor" stroke-linecap="round" stroke-width="2"
+                            d="M5 7h14M5 12h14M5 17h14" />
+                    </svg>
+                </button>
+            </div>
+            <div class="items-center justify-between hidden w-full md:flex md:w-auto md:order-1" id="navbar-sticky">
+                <ul
+                    class="flex flex-col p-4 md:p-0 mt-4 font-medium border border-default rounded-base bg-neutral-secondary-soft md:space-x-8 rtl:space-x-reverse md:flex-row md:mt-0 md:border-0 md:bg-neutral-primary">
+                    <li>
+                        <a href="#"
+                            class="block py-2 px-3 text-white bg-brand rounded-sm md:bg-transparent md:text-fg-brand md:p-0"
+                            aria-current="page">Home</a>
+                    </li>
+                    <li>
+                        <a href="#about"
+                            class="block py-2 px-3 text-heading rounded hover:bg-neutral-tertiary md:hover:bg-transparent md:border-0 md:hover:text-fg-brand md:p-0 md:dark:hover:bg-transparent">About</a>
+                    </li>
+                    <li>
+                        <a href="#service"
+                            class="block py-2 px-3 text-heading rounded hover:bg-neutral-tertiary md:hover:bg-transparent md:border-0 md:hover:text-fg-brand md:p-0 md:dark:hover:bg-transparent">Services</a>
+                    </li>
+                    <li>
+                        <a href="#pricing"
+                            class="block py-2 px-3 text-heading rounded hover:bg-neutral-tertiary md:hover:bg-transparent md:border-0 md:hover:text-fg-brand md:p-0 md:dark:hover:bg-transparent">Pricing</a>
+                    </li>
+                    <li>
+                        <a href="#product"
+                            class="block py-2 px-3 text-heading rounded hover:bg-neutral-tertiary md:hover:bg-transparent md:border-0 md:hover:text-fg-brand md:p-0 md:dark:hover:bg-transparent">Products</a>
+                    </li>
+                    <li>
+                        <a href="#contact"
+                            class="block py-2 px-3 text-heading rounded hover:bg-neutral-tertiary md:hover:bg-transparent md:border-0 md:hover:text-fg-brand md:p-0 md:dark:hover:bg-transparent">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <!-- navigation end -->
+
+    <!-- hero start-->
+    <header id="home">
+        <div class="container  py-20 px-3 lg:px-20 mx-auto flex flex-col lg:flex-row ">
+            <div class=" basis-1/2 flex justify-center items-center  [&>.image:hover]:border-indigo-700 [&>.image:hover]:w-35
+                [&>.image:has(~.image:hover)]:w-10 [&>.image:has(~.image:hover)]:md:w-20">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQWXjUGLa1bmWtvW5RZIHSzCdYqdPDg84YrGA&s"
+                    class="image sm:w-35 w-20 h-[300px] md:h-[400px] object-cover rounded-full mx-1 transition-all duration-500 border-2 border-white">
+                <img src="data:image/jpeg;base64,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"
+                    class="image md:w-25 lg:w-20 sm:w-20 w-10 h-[300px] md:h-[400px] sm:h-[300px] object-cover rounded-full mx-1 transition-all duration-500 border-2 border-white">
+                <img src="data:image/jpeg;base64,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"
+                    class="image md:w-25 lg:w-20 sm:w-20 w-10 h-[300px] md:h-[400px] sm:h-[300px] object-cover rounded-full mx-1 transition-all duration-500 border-2 border-white">
+                <!-- <img src="https://i1.sndcdn.com/artworks-000137722863-sfimqq-t500x500.jpg" class="w-16 h-[500px] object-cover rounded-full mx-1" > -->
+            </div>
+            <div class=" basis-1/2 mt-8 ">
+                <h1 class="text-4xl md:text-6xl lg:text-7xl xl:text-8xl font-bold text-indigo-500">Music is</h1>
+                <h1 class="text-4xl md:text-6xl lg:text-7xl xl:text-8xl font-extrabold text-indigo-500 mb-8">Everything
+                </h1>
+                <p class="mb-5">Lorem ipsum dolor sit, amet consectetur adipisicing elit.There are sit ab excepturi
+                    dicta dolor quisquam veniam neque esse cumque cum a voluptatem, eum error eaque.</p>
+                <div class="flex flex-wrap gap-3 mb-5">
+                    <div class="flex gap-1">
+                        <span class="headingcolor">25</span>
+                        <span class="font-bold text-md">
+                            <p>Top</p>
+                            <p>Artists</p>
+                        </span>
+                    </div>
+                    <div class="flex gap-1">
+                        <span class="headingcolor">65</span>
+                        <span class="font-bold text-md">
+                            <p>Hot</p>
+                            <p>Music</p>
+                        </span>
+                    </div>
+                    <div class="flex gap-1">
+                        <span class="headingcolor">5+</span>
+                        <span class="font-bold text-md">
+                            <p>New</p>
+                            <p>Ablumns</p>
+                        </span>
+                    </div>
+                </div>
+                <div class="flex justify-center items-center w-fit py-1 pr-7 rounded-full bg-gray-300 group">
+                    <img src="data:image/jpeg;base64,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"
+                        class="w-7 sm:w-12 h-7 sm:h-12 object-cover rounded-full border-2 border-white">
+                    <img src="https://image.tmdb.org/t/p/w500/u4RIriU7c8eVnp5sBgyVdaOcBM6.jpg"
+                        class="w-7 sm:w-12 h-7 sm:h-12 object-cover rounded-full border-2 border-white relative right-4">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQWb_q4MV9Hi5NDg52_kOwhS9xZ46IIf6EBQQ&s"
+                        class="w-7 sm:w-12 h-7 sm:h-12 object-cover rounded-full border-2 border-white relative right-8">
+                    <img src="data:image/jpeg;base64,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"
+                        class="w-7 sm:w-12 h-7 sm:h-12 object-cover rounded-full border-2 border-white relative right-12">
+                    <div
+                        class="bg-gray-600 w-7 sm:w-12 h-7 sm:h-12 rounded-full border-2 border-white flex justify-center items-center text-white relative right-16">
+                        20+</div>
+                    <div class="font-bold relative right-8">
+                        <h2>Top</h2>
+                        <h2>Artists</h2>
+                    </div>
+                    <a href="#">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                            stroke="currentColor"
+                            class="size-6 -rotate-45 group-hover:rotate-0   transition duration-500">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M17.25 8.25 21 12m0 0-3.75 3.75M21 12H3" />
+                        </svg>
+
+                    </a>
+
+
+                </div>
+            </div>
+        </div>
+    </header>
+    <!-- hero end-->
+
+
+    <!-- video thumbnail start-->
+    <section class="">
+        <div class="container  py-20 px-3 lg:px-20 mx-auto">
+            <h4 class="text-center font-bold text-xs mb-2">WORLD TOP SONG</h4>
+            <h4 class="text-center font-bold mb-6 ">Lorem ipsum dolor. Aspernatur perferendis est nihil, unde dolorem
+                temporibus consequatur laudantium repellendus delectus ducimus eius hic exercitationem ullam ex,
+                veritatis nulla? Pariatur, reprehenderit quibusdam?</h4>
+            <div class="w-full h-[70vh] border-1 border-indigo-500/50 relative rounded-xl overflow-hidden ">
+                <img src="https://www.rollingstone.com/wp-content/uploads/2021/09/RS_500_Great_Songs_1800x1200.jpg?w=1581&h=1054&crop=1"
+                    class="w-full h-full object-cover object-top ">
+                <div
+                    class="w-full h-full bg-gradient-to-r from-red-500/45 via-indigo-500/50 to-pink-500/55 absolute inset-0 ">
+                </div>
+                <a href="#">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="size-15 text-red-500/50 absolute inset-0 m-auto"
+                        fill="currentColor" class="bi bi-youtube" viewBox="0 0 16 16">
+                        <path
+                            d="M8.051 1.999h.089c.822.003 4.987.033 6.11.335a2.01 2.01 0 0 1 1.415 1.42c.101.38.172.883.22 1.402l.01.104.022.26.008.104c.065.914.073 1.77.074 1.957v.075c-.001.194-.01 1.108-.082 2.06l-.008.105-.009.104c-.05.572-.124 1.14-.235 1.558a2.01 2.01 0 0 1-1.415 1.42c-1.16.312-5.569.334-6.18.335h-.142c-.309 0-1.587-.006-2.927-.052l-.17-.006-.087-.004-.171-.007-.171-.007c-1.11-.049-2.167-.128-2.654-.26a2.01 2.01 0 0 1-1.415-1.419c-.111-.417-.185-.986-.235-1.558L.09 9.82l-.008-.104A31 31 0 0 1 0 7.68v-.123c.002-.215.01-.958.064-1.778l.007-.103.003-.052.008-.104.022-.26.01-.104c.048-.519.119-1.023.22-1.402a2.01 2.01 0 0 1 1.415-1.42c.487-.13 1.544-.21 2.654-.26l.17-.007.172-.006.086-.003.171-.007A100 100 0 0 1 7.858 2zM6.4 5.209v4.818l4.157-2.408z" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+    <!-- video thumbnail end -->
+
+
+    <!-- about us start -->
+    <section id="about">
+        <div class="container flex flex-col md:flex-row  py-20 px-3 lg:px-20  mx-auto">
+            <div class="basis-1/2 ">
+                <img src="https://yt3.googleusercontent.com/ytc/AIdro_m6a8eDCX0ZuRHb0dcELMhdSH4ypt8YO3Z0g7436Hj-Hw=s900-c-k-c0x00ffffff-no-rj"
+                    class="sm:w-3/4 h-[70vh] object-cover rounded-3xl">
+            </div>
+            <div class="basis-1/2 pt-24">
+                <h3 class="flex items-center gap-2 mb-3">
+                    <div class="headingline"></div>
+                    <span class="font-bold">About us</span>
+                </h3>
+                <h3 class="headingcolor   mb-3">Welcome <br>to our music platform,</h3>
+                <p class="mb-5">Your ultimate destination for discovering andenjoying music.Our mission is to connect
+                    artists with listeners by delivering high-quality tracks,trending releases.</p>
+                <div class="flex gap-5 ">
+                    <a href=""
+                        class="bg-indigo-500 py-3 px-3 rounded-full text-white hover:bg-white hover:border hover:border-indigo-500  hover:shadow-md hover:shadow-indigo-500/50 hover:text-black transition ">Know
+                        More</a>
+                    <a href=""
+                        class="flex  border border-indigo-500 text-black py-3 px-3 rounded-full hover:bg-indigo-500 hover:text-white hover:shadow-md hover:shadow-indigo-500/50 transition ">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                            stroke="currentColor" class="size-6">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007ZM8.625 10.5a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm7.5 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z" />
+                        </svg>
+                        <span>Buy Now</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- about us end -->
+
+
+    <!-- services start -->
+    <section id="service">
+        <div class="container py-20 px-3 lg:px-20 mx-auto">
+            <h3 class="flex items-center gap-2 mb-3">
+                <div class="headingline"></div>
+                <span class="font-bold">shop us</span>
+            </h3>
+            <div class="flex flex-col md:flex-row">
+                <h1 class="basis-1/2 headingcolor">lorem <br> services</h1>
+                <p class="basis-1/2 text-right mt-3">Lorem, ipsum dolor sit amet consectetur adipisicing elit. Delectus
+                    inventore possimus repudiandae distinctio earum iste dicta. Dolor eos, commodi, quod saepe explicabo
+                    dolore sunt voluptates, tempore temporibus odio animi exercitationem!</p>
+            </div>
+            <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3  gap-3">
+                <div
+                    class="bg-gray-180 p-8 rounded-3xl hover:text-indigo-500 transition-all duration-500 hover:bg-gray-200 ">
+                    <h1 class="headingcolor mb-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                            stroke="currentColor" class="size-10">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M12 18.75a6 6 0 0 0 6-6v-1.5m-6 7.5a6 6 0 0 1-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 0 1-3-3V4.5a3 3 0 1 1 6 0v8.25a3 3 0 0 1-3 3Z" />
+                        </svg>
+                    </h1>
+                    <h2 class="font-bold mb-2">Lorem ipsum dolor sit,</h2>
+                    <p class=" group-hover:text-indigo-500">Lorem ipsum dolor sit amet consectetur, adipisicing elit.
+                        Recusanda animi ipsam minima saepe rerum fugit assumenda at quos.</p>
+                </div>
+                <div
+                    class="bg-gray-180 p-8 rounded-3xl hover:text-indigo-500 transition-all duration-500 hover:bg-gray-200">
+                    <h1 class="headingcolor mb-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                            stroke="currentColor" class="size-10">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M11.48 3.499a.562.562 0 0 1 1.04 0l2.125 5.111a.563.563 0 0 0 .475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 0 0-.182.557l1.285 5.385a.562.562 0 0 1-.84.61l-4.725-2.885a.562.562 0 0 0-.586 0L6.982 20.54a.562.562 0 0 1-.84-.61l1.285-5.386a.562.562 0 0 0-.182-.557l-4.204-3.602a.562.562 0 0 1 .321-.988l5.518-.442a.563.563 0 0 0 .475-.345L11.48 3.5Z" />
+                        </svg>
+
+                    </h1>
+                    <h2 class="font-bold mb-2">Lorem ipsum dolor sit,</h2>
+                    <p class=" group-hover:text-indigo-500">Lorem ipsum dolor sit amet consectetur, adipisicing elit.
+                        Recusanda animi ipsam minima saepe rerum fugit assumenda at quos.</p>
+                </div>
+                <div
+                    class="bg-gray-180 p-8 rounded-3xl hover:text-indigo-500 transition-all duration-500 hover:bg-gray-200">
+                    <h1 class="headingcolor mb-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                            stroke="currentColor" class="size-10">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M6 6.878V6a2.25 2.25 0 0 1 2.25-2.25h7.5A2.25 2.25 0 0 1 18 6v.878m-12 0c.235-.083.487-.128.75-.128h10.5c.263 0 .515.045.75.128m-12 0A2.25 2.25 0 0 0 4.5 9v.878m13.5-3A2.25 2.25 0 0 1 19.5 9v.878m0 0a2.246 2.246 0 0 0-.75-.128H5.25c-.263 0-.515.045-.75.128m15 0A2.25 2.25 0 0 1 21 12v6a2.25 2.25 0 0 1-2.25 2.25H5.25A2.25 2.25 0 0 1 3 18v-6c0-.98.626-1.813 1.5-2.122" />
+                        </svg>
+                    </h1>
+                    <h2 class="font-bold mb-2">Lorem ipsum dolor sit,</h2>
+                    <p class="">Lorem ipsum dolor sit amet consectetur, adipisicing elit. Recusanda animi ipsam minima
+                        saepe rerum fugit assumenda at quos.</p>
+                </div>
+
+                <div
+                    class="bg-gray-180 p-8 rounded-3xl hover:text-indigo-500 transition-all duration-500 hover:bg-gray-200">
+                    <h1 class="headingcolor mb-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                            stroke="currentColor" class="size-10">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M20.25 8.511c.884.284 1.5 1.128 1.5 2.097v4.286c0 1.136-.847 2.1-1.98 2.193-.34.027-.68.052-1.02.072v3.091l-3-3c-1.354 0-2.694-.055-4.02-.163a2.115 2.115 0 0 1-.825-.242m9.345-8.334a2.126 2.126 0 0 0-.476-.095 48.64 48.64 0 0 0-8.048 0c-1.131.094-1.976 1.057-1.976 2.192v4.286c0 .837.46 1.58 1.155 1.951m9.345-8.334V6.637c0-1.621-1.152-3.026-2.76-3.235A48.455 48.455 0 0 0 11.25 3c-2.115 0-4.198.137-6.24.402-1.608.209-2.76 1.614-2.76 3.235v6.226c0 1.621 1.152 3.026 2.76 3.235.577.075 1.157.14 1.74.194V21l4.155-4.155" />
+                        </svg>
+
+                    </h1>
+                    <h2 class="font-bold mb-2">Lorem ipsum dolor sit,</h2>
+                    <p class="">Lorem ipsum dolor sit amet consectetur, adipisicing elit. Recusanda animi ipsam minima
+                        saepe rerum fugit assumenda at quos.</p>
+                </div>
+                <div
+                    class="bg-gray-180 p-8 rounded-3xl hover:text-indigo-500 transition-all duration-500 hover:bg-gray-200">
+                    <h1 class="headingcolor mb-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                            stroke="currentColor" class="size-10">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M2.25 18.75a60.07 60.07 0 0 1 15.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 0 1 3 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 0 0-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 0 1-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 0 0 3 15h-.75M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm3 0h.008v.008H18V10.5Zm-12 0h.008v.008H6V10.5Z" />
+                        </svg>
+                    </h1>
+                    <h2 class="font-bold mb-2">Lorem ipsum dolor sit,</h2>
+                    <p class="">Lorem ipsum dolor sit amet consectetur, adipisicing elit. Recusanda animi ipsam minima
+                        saepe rerum fugit assumenda at quos.</p>
+                </div>
+                <div
+                    class="bg-gray-100 p-8 rounded-3xl hover:text-indigo-500 transition-all duration-500 hover:bg-gray-180 flex items-center justify-center">
+                    <a href="#" class="flex items-center justify-center gap-5 group ">
+                        <span>see more</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                            stroke="currentColor"
+                            class="size-6 -rotate-45 group-hover:rotate-0 transition-all duration-500">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M17.25 8.25 21 12m0 0-3.75 3.75M21 12H3" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- services end -->
+
+
+    <!-- top songs start -->
+    <section class=" bg-gray-300/50">
+        <div class="container  py-20 px-3 lg:px-20 mx-auto flex flex-col md:flex-row">
+            <div class="basis-2/6 ">
+                <h3 class="flex items-center gap-2 mb-3">
+                    <div class="headingline"></div>
+                    <span class="font-bold">Top Songs</span>
+                </h3>
+                <h3 class="headingcolor">lorem <br> top songs</h3>
+                <p class="my-3">Lorem ipsum, dolor sit amet consectetur adipisicing elit. Doloremque commodi voluptas
+                    eius dolore magnam dignissimos minima ex qui adipisci quis eos minus aliquam, cumque voluptatem
+                    repellat tempore animi odit similique.</p>
+                <a href="#" class="flex gap-3 group">
+                    <span>see more</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                        stroke="currentColor"
+                        class="size-6 -rotate-45 border border-2 border-indigo-300 transition duration-500 group-hover:rotate-0 rounded-full">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M17.25 8.25 21 12m0 0-3.75 3.75M21 12H3" />
+                    </svg>
+
+                </a>
+            </div>
+            <div class="mt-3 basis-4/6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 md:pl-9">
+                <div class="rounded-3xl p-3 relative group  overflow-hidden h-80">
+                    <img src="https://yt3.googleusercontent.com/a-/ALV-UjXhXY_dXN9swpqQx3gJGXqzEf1u6_fspC1mZwz3GFCksxEBELc=w544-h544-l90-rj"
+                        class="w-full h-full object-cover  absolute inset-0">
+                    <div
+                        class="w-full h-full bg-gradient-to-r from-red-500/30 via-indigo-500/30 to-pink-500/30 absolute inset-0">
+                    </div>
+                    <div class="absolute -bottom-6 group-hover:bottom-5 transition-all duration-500 text-white">
+                        <h3 class="text-2xl font-bold ">ကျေးဇူးပါကွယ်</h3>
+                        <h2
+                            class="text-xl font-semibold my-2 invisible group-hover:visible transition-all duration-500">
+                            Shine</h2>
+                        <div class="flex ">
+                            <a href="#">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"
+                                    class="bi bi-facebook size-5  mr-2" viewBox="0 0 16 16">
+                                    <path
+                                        d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951" />
+                                </svg>
+                            </a>
+                            <a href="#">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"
+                                    class="bi bi-youtube size-5  mx-2" viewBox="0 0 16 16">
+                                    <path
+                                        d="M8.051 1.999h.089c.822.003 4.987.033 6.11.335a2.01 2.01 0 0 1 1.415 1.42c.101.38.172.883.22 1.402l.01.104.022.26.008.104c.065.914.073 1.77.074 1.957v.075c-.001.194-.01 1.108-.082 2.06l-.008.105-.009.104c-.05.572-.124 1.14-.235 1.558a2.01 2.01 0 0 1-1.415 1.42c-1.16.312-5.569.334-6.18.335h-.142c-.309 0-1.587-.006-2.927-.052l-.17-.006-.087-.004-.171-.007-.171-.007c-1.11-.049-2.167-.128-2.654-.26a2.01 2.01 0 0 1-1.415-1.419c-.111-.417-.185-.986-.235-1.558L.09 9.82l-.008-.104A31 31 0 0 1 0 7.68v-.123c.002-.215.01-.958.064-1.778l.007-.103.003-.052.008-.104.022-.26.01-.104c.048-.519.119-1.023.22-1.402a2.01 2.01 0 0 1 1.415-1.42c.487-.13 1.544-.21 2.654-.26l.17-.007.172-.006.086-.003.171-.007A100 100 0 0 1 7.858 2zM6.4 5.209v4.818l4.157-2.408z" />
+                                </svg>
+                            </a>
+                            <a href="#">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"
+                                    class="bi bi-spotify size-5  mx-2" viewBox="0 0 16 16">
+                                    <path
+                                        d="M8 0a8 8 0 1 0 0 16A8 8 0 0 0 8 0m3.669 11.538a.5.5 0 0 1-.686.165c-1.879-1.147-4.243-1.407-7.028-.77a.499.499 0 0 1-.222-.973c3.048-.696 5.662-.397 7.77.892a.5.5 0 0 1 .166.686m.979-2.178a.624.624 0 0 1-.858.205c-2.15-1.321-5.428-1.704-7.972-.932a.625.625 0 0 1-.362-1.194c2.905-.881 6.517-.454 8.986 1.063a.624.624 0 0 1 .206.858m.084-2.268C10.154 5.56 5.9 5.419 3.438 6.166a.748.748 0 1 1-.434-1.432c2.825-.857 7.523-.692 10.492 1.07a.747.747 0 1 1-.764 1.288" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class=" rounded-3xl p-3 relative group overflow-hidden h-80">
+                    <img src="https://i.scdn.co/image/ab6761610000e5eb767d5a4023cbf2d9ce2abebd"
+                        class="w-full h-full object-cover  absolute inset-0 ">
+                    <div
+                        class="w-full h-full bg-gradient-to-r from-red-500/30 via-indigo-500/30 to-pink-500/30 absolute inset-0">
+                    </div>
+                    <div class="absolute -bottom-6 group-hover:bottom-5 transition-all duration-500 text-white">
+                        <h3 class="text-2xl font-bold ">လေဟာနယ်</h3>
+                        <h2
+                            class="text-xl font-semibold my-2 invisible group-hover:visible transition-all duration-500">
+                            Lu Hpring</h2>
+                        <div class="flex ">
+                            <a href="#">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"
+                                    class="bi bi-facebook size-5  mr-2" viewBox="0 0 16 16">
+                                    <path
+                                        d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951" />
+                                </svg>
+                            </a>
+                            <a href="#">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"
+                                    class="bi bi-youtube size-5  mx-2" viewBox="0 0 16 16">
+                                    <path
+                                        d="M8.051 1.999h.089c.822.003 4.987.033 6.11.335a2.01 2.01 0 0 1 1.415 1.42c.101.38.172.883.22 1.402l.01.104.022.26.008.104c.065.914.073 1.77.074 1.957v.075c-.001.194-.01 1.108-.082 2.06l-.008.105-.009.104c-.05.572-.124 1.14-.235 1.558a2.01 2.01 0 0 1-1.415 1.42c-1.16.312-5.569.334-6.18.335h-.142c-.309 0-1.587-.006-2.927-.052l-.17-.006-.087-.004-.171-.007-.171-.007c-1.11-.049-2.167-.128-2.654-.26a2.01 2.01 0 0 1-1.415-1.419c-.111-.417-.185-.986-.235-1.558L.09 9.82l-.008-.104A31 31 0 0 1 0 7.68v-.123c.002-.215.01-.958.064-1.778l.007-.103.003-.052.008-.104.022-.26.01-.104c.048-.519.119-1.023.22-1.402a2.01 2.01 0 0 1 1.415-1.42c.487-.13 1.544-.21 2.654-.26l.17-.007.172-.006.086-.003.171-.007A100 100 0 0 1 7.858 2zM6.4 5.209v4.818l4.157-2.408z" />
+                                </svg>
+                            </a>
+                            <a href="#">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"
+                                    class="bi bi-spotify size-5  mx-2" viewBox="0 0 16 16">
+                                    <path
+                                        d="M8 0a8 8 0 1 0 0 16A8 8 0 0 0 8 0m3.669 11.538a.5.5 0 0 1-.686.165c-1.879-1.147-4.243-1.407-7.028-.77a.499.499 0 0 1-.222-.973c3.048-.696 5.662-.397 7.77.892a.5.5 0 0 1 .166.686m.979-2.178a.624.624 0 0 1-.858.205c-2.15-1.321-5.428-1.704-7.972-.932a.625.625 0 0 1-.362-1.194c2.905-.881 6.517-.454 8.986 1.063a.624.624 0 0 1 .206.858m.084-2.268C10.154 5.56 5.9 5.419 3.438 6.166a.748.748 0 1 1-.434-1.432c2.825-.857 7.523-.692 10.492 1.07a.747.747 0 1 1-.764 1.288" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class=" rounded-3xl p-3 relative group overflow-hidden h-80">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRoyA6uj0P8V7RqCEMCglU9kRXZSiCULvZq_g&s"
+                        class="w-full h-full object-cover absolute inset-0 ">
+                    <div
+                        class="w-full h-full bg-gradient-to-r from-red-500/30 via-indigo-500/30 to-pink-500/30 absolute inset-0">
+                    </div>
+                    <div class="absolute -bottom-6 group-hover:bottom-5 transition-all duration-500 text-white">
+                        <h3 class="text-2xl font-bold ">မင်းနဲ့နီးဖို့</h3>
+                        <h2
+                            class="text-xl font-semibold my-2 invisible group-hover:visible transition-all duration-500">
+                            Raymond</h2>
+                        <div class="flex ">
+                            <a href="#">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"
+                                    class="bi bi-facebook size-5  mr-2" viewBox="0 0 16 16">
+                                    <path
+                                        d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951" />
+                                </svg>
+                            </a>
+                            <a href="#">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"
+                                    class="bi bi-youtube size-5  mx-2" viewBox="0 0 16 16">
+                                    <path
+                                        d="M8.051 1.999h.089c.822.003 4.987.033 6.11.335a2.01 2.01 0 0 1 1.415 1.42c.101.38.172.883.22 1.402l.01.104.022.26.008.104c.065.914.073 1.77.074 1.957v.075c-.001.194-.01 1.108-.082 2.06l-.008.105-.009.104c-.05.572-.124 1.14-.235 1.558a2.01 2.01 0 0 1-1.415 1.42c-1.16.312-5.569.334-6.18.335h-.142c-.309 0-1.587-.006-2.927-.052l-.17-.006-.087-.004-.171-.007-.171-.007c-1.11-.049-2.167-.128-2.654-.26a2.01 2.01 0 0 1-1.415-1.419c-.111-.417-.185-.986-.235-1.558L.09 9.82l-.008-.104A31 31 0 0 1 0 7.68v-.123c.002-.215.01-.958.064-1.778l.007-.103.003-.052.008-.104.022-.26.01-.104c.048-.519.119-1.023.22-1.402a2.01 2.01 0 0 1 1.415-1.42c.487-.13 1.544-.21 2.654-.26l.17-.007.172-.006.086-.003.171-.007A100 100 0 0 1 7.858 2zM6.4 5.209v4.818l4.157-2.408z" />
+                                </svg>
+                            </a>
+                            <a href="#">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"
+                                    class="bi bi-spotify size-5  mx-2" viewBox="0 0 16 16">
+                                    <path
+                                        d="M8 0a8 8 0 1 0 0 16A8 8 0 0 0 8 0m3.669 11.538a.5.5 0 0 1-.686.165c-1.879-1.147-4.243-1.407-7.028-.77a.499.499 0 0 1-.222-.973c3.048-.696 5.662-.397 7.77.892a.5.5 0 0 1 .166.686m.979-2.178a.624.624 0 0 1-.858.205c-2.15-1.321-5.428-1.704-7.972-.932a.625.625 0 0 1-.362-1.194c2.905-.881 6.517-.454 8.986 1.063a.624.624 0 0 1 .206.858m.084-2.268C10.154 5.56 5.9 5.419 3.438 6.166a.748.748 0 1 1-.434-1.432c2.825-.857 7.523-.692 10.492 1.07a.747.747 0 1 1-.764 1.288" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- top songs end -->
+
+    <!-- pricing start-->
+    <section id="pricing">
+        <div class="container  py-20 px-3 lg:px-20 mx-auto">
+            <h3 class="flex items-center gap-2 mb-3">
+                <div class="headingline"></div>
+                <span class="font-bold">Pricing</span>
+            </h3>
+            <div class="flex flex-col sm:flex-row">
+                <h1 class="basis-1/2 headingcolor">lorem <br> dolor</h1>
+                <p class="basis-1/2 text-left md:text-right mt-3">Lorem, ipsum dolor sit amet consectetur adipisicing
+                    elit. Delectus
+                    inventore possimus repudiandae distinctio earum iste dicta. Dolor eos, commodi, quod saepe explicabo
+                    dolore sunt voluptates, tempore temporibus odio animi exercitationem!</p>
+            </div>
+
+            <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3  gap-5 ">
+                <div class="hover:border-2 hover:border-indigo-500 p-3 rounded-3xl border border-gray-500 ">
+                    <h3 class="font-bold text-xl mb-5">Lorem, ipsum dolor.</h3>
+                    <p class="mb-5">Lorem ipsum dolor sit amet consectetur.</p>
+                    <h3 class="mb-3"><span class="font-bold text-3xl ">$10</span>/month</h3>
+                    <button class="w-full bg-indigo-500 p-3 rounded-3xl text-white mb-6 hover:bg-indigo-700 "><a
+                            href="#">Buy Plan</a></button>
+                    <ul>
+                        <li class="mb-3 text-xs flex gap-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                                stroke="currentColor" class="size-5 text-indigo-500">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                            </svg>
+
+                            <span> Lorem, ipsum dolor.</span>
+                        </li>
+                        <li class="mb-3 text-xs flex gap-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                                stroke="currentColor" class="size-5 text-indigo-500">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                            </svg>
+                            <span>Lorem ipsum dolor sit amet.</span>
+                        </li>
+                        <li class="mb-3 text-xs flex gap-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                                stroke="currentColor" class="size-5 text-indigo-500">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                            </svg>
+
+                            <span>Lorem, ipsum.</span>
+                        </li>
+                        <li class="mb-3 text-xs flex gap-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                                stroke="currentColor" class="size-5 text-indigo-500">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                            </svg>
+
+                            <span>Lorem ipsum dolor sit amet consectetur.</span>
+                        </li>
+                        <li class="mb-3 text-xs flex gap-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                                stroke="currentColor" class="size-5 text-indigo-500">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                            </svg>
+
+                            <span>Lorem ipsum dolor sit amet.</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="hover:border-2 hover:border-indigo-500 p-3 rounded-3xl border border-gray-500">
+                    <h3 class="font-bold text-xl mb-5">Lorem, ipsum dolor.</h3>
+                    <p class="mb-5">Lorem ipsum dolor sit amet consectetur.</p>
+                    <h3 class="mb-3"><span class="font-bold text-3xl ">$15</span>/month</h3>
+                    <button class="w-full bg-indigo-500 p-3 rounded-3xl text-white mb-6 hover:bg-indigo-700"><a
+                            href="#">Buy Plan</a></button>
+                    <ul>
+                        <li class="mb-3 text-xs flex gap-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                                stroke="currentColor" class="size-5 text-indigo-500">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                            </svg>
+
+                            <span> Lorem, ipsum dolor.</span>
+                        </li>
+                        <li class="mb-3 text-xs flex gap-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                                stroke="currentColor" class="size-5 text-indigo-500">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                            </svg>
+                            <span>Lorem ipsum dolor sit amet.</span>
+                        </li>
+                        <li class="mb-3 text-xs flex gap-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                                stroke="currentColor" class="size-5 text-indigo-500">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                            </svg>
+
+                            <span>Lorem, ipsum.</span>
+                        </li>
+                        <li class="mb-3 text-xs flex gap-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                                stroke="currentColor" class="size-5 text-indigo-500">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                            </svg>
+
+                            <span>Lorem ipsum dolor sit amet consectetur.</span>
+                        </li>
+                        <li class="mb-3 text-xs flex gap-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                                stroke="currentColor" class="size-5 text-indigo-500">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                            </svg>
+
+                            <span>Lorem ipsum dolor sit amet.</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="hover:border-2 hover:border-indigo-500 p-3 rounded-3xl border border-gray-500">
+                    <h3 class="font-bold text-xl mb-5">Lorem, ipsum dolor.</h3>
+                    <p class="mb-5">Lorem ipsum dolor sit amet consectetur.</p>
+                    <h3 class="mb-3"><span class="font-bold text-3xl ">$25</span>/month</h3>
+                    <button class="w-full bg-indigo-500 p-3 rounded-3xl text-white mb-6 hover:bg-indigo-700"><a
+                            href="#">Buy Plan</a></button>
+                    <ul>
+                        <li class="mb-3 text-xs flex gap-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                                stroke="currentColor" class="size-5 text-indigo-500">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                            </svg>
+
+                            <span> Lorem, ipsum dolor.</span>
+                        </li>
+                        <li class="mb-3 text-xs flex gap-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                                stroke="currentColor" class="size-5 text-indigo-500">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                            </svg>
+                            <span>Lorem ipsum dolor sit amet.</span>
+                        </li>
+                        <li class="mb-3 text-xs flex gap-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                                stroke="currentColor" class="size-5 text-indigo-500">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                            </svg>
+
+                            <span>Lorem, ipsum.</span>
+                        </li>
+                        <li class="mb-3 text-xs flex gap-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                                stroke="currentColor" class="size-5 text-indigo-500">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                            </svg>
+
+                            <span>Lorem ipsum dolor sit amet consectetur.</span>
+                        </li>
+                        <li class="mb-3 text-xs flex gap-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                                stroke="currentColor" class="size-5 text-indigo-500">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                            </svg>
+
+                            <span>Lorem ipsum dolor sit amet.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- pricing end -->
+
+
+    <!-- shop us start -->
+    <section id="product">
+        <div class="container  py-20 px-3 lg:px-20 mx-auto">
+            <h3 class="flex items-center gap-2 mb-3">
+                <div class="headingline"></div>
+                <span class="font-bold">Shop Us</span>
+            </h3>
+            <div class="flex flex-col sm:flex-row">
+                <h1 class="basis-1/2 headingcolor">lorem <br> dolor</h1>
+                <p class="basis-1/2 text-left md:text-right mt-3">Lorem, ipsum dolor sit amet consectetur adipisicing
+                    elit. Delectus
+                    inventore possimus repudiandae distinctio earum iste dicta. Dolor eos, commodi, quod saepe explicabo
+                    dolore sunt voluptates, tempore temporibus odio animi exercitationem!</p>
+            </div>
+
+            <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 ">
+                <div class="border-2 border-gray-500/50 rounded-3xl p-4 overflow-hidden ">
+                    <img src="https://m.media-amazon.com/images/I/41w8xTPSCfL._AC_SY1000_.jpg"
+                        class="hover:scale-107 transition duration-500 ">
+                    <div class="mt-5 flex justify-between items-center flex-col md:flex-row">
+                        <div>
+                            <h3 class="font-semibold">Lorem, ipsum </h3>
+                            <p>$20</p>
+                        </div>
+                        <a href="#"
+                            class="bg-indigo-500 py-2 px-3 rounded-3xl text-center text-white hover:bg-indigo-700 w-full md:w-35">Buy
+                            Now</a>
+                    </div>
+                </div>
+                <div class="border-2 border-gray-500/50 rounded-3xl p-4 overflow-hidden ">
+                    <img src="https://i.ebayimg.com/images/g/2RcAAeSw1rlp~bVn/s-l1600.webp"
+                        class=" hover:scale-107 transition duration-500 ">
+                    <div class="mt-5 flex justify-between items-center flex-col md:flex-row">
+                        <div>
+                            <h3 class="font-semibold">Lorem, ipsum </h3>
+                            <p>$20</p>
+                        </div>
+                        <a href="#"
+                            class="bg-indigo-500 py-2 px-3 rounded-3xl text-center text-white hover:bg-indigo-700 w-full md:w-35">Buy
+                            Now</a>
+                    </div>
+                </div>
+                <div class="border-2 border-gray-500/50 rounded-3xl p-4 overflow-hidden ">
+                    <img src="https://m.media-amazon.com/images/I/41p446xQvBL._AC_SY1000_.jpg"
+                        class="hover:scale-107 transition duration-500 ">
+                    <div class="mt-5 flex justify-between items-center flex-col md:flex-row">
+                        <div>
+                            <h3 class="font-semibold">Lorem, ipsum </h3>
+                            <p>$20</p>
+                        </div>
+                        <a href="#"
+                            class="bg-indigo-500 py-2 px-3 rounded-3xl text-center text-white hover:bg-indigo-700 w-full md:w-35 ">Buy
+                            Now</a>
+                    </div>
+                </div>
+                <div class="border-2 border-gray-500/50 rounded-3xl p-4 overflow-hidden ">
+                    <img src="https://dcassetcdn.com/design_img/3650790/597701/597701_20729760_3650790_a80cd28e_thumbnail.png"
+                        class="hover:scale-107 transition duration-500 ">
+                    <div class="mt-5 flex justify-between items-center flex-col md:flex-row">
+                        <div>
+                            <h3 class="font-semibold">Lorem, ipsum </h3>
+                            <p>$20</p>
+                        </div>
+                        <a href="#"
+                            class="bg-indigo-500 py-2 px-3 rounded-3xl text-center text-white hover:bg-indigo-700 w-full md:w-35">Buy
+                            Now</a>
+                    </div>
+                </div>
+                <button class="bg-indigo-500 hover:bg-indigo-700 rounded rounded-full w-fit p-2  "><a href="">see more</a></button>
+            </div>
+        </div>
+    </section>
+    <!-- shop us end -->
+
+
+    <!-- contact us start -->
+    <section id="contact">
+        <div class="container  py-20 px-3 lg:px-20 mx-auto">
+            <h3 class="flex items-center gap-2 mb-3">
+                <div class="headingline"></div>
+                <span class="font-bold">Contact Us</span>
+            </h3>
+            <div class="flex flex-col sm:flex-row">
+                <h1 class="basis-1/2 headingcolor">lorem <br> dolor</h1>
+                <p class="basis-1/2 text-left md:text-right mt-3">Lorem, ipsum dolor sit amet consectetur adipisicing
+                    elit. Delectus
+                    inventore possimus repudiandae distinctio earum iste dicta. Dolor eos, commodi, quod saepe explicabo
+                    dolore sunt voluptates, tempore temporibus odio animi exercitationem!</p>
+            </div>
+
+            <div class=" flex flex-col md:flex-row md:items-center mt-10  ">
+                <div class=" basis-1/2  mb-3">
+                    <ul>
+                        <li class="flex gap-3 mb-3">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                                stroke="currentColor" class="size-6">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
+                            </svg>
+                            <span>Dubai,JVC</span>
+                        </li>
+                        <li class="flex gap-3 mb-3">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                                stroke="currentColor" class="size-6">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z" />
+                            </svg>
+                            <span>053455434</span>
+                        </li>
+                        <li class="flex gap-3 mb-3">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                                stroke="currentColor" class="size-6">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75" />
+                            </svg>
+                            <span>sithu888@gmail.com</span>
+                        </li>
+                    </ul>
+                   <!--   <input type="text" placeholder="enter email.."
+                        class="w-full md:w-75 px-3 py-3 rounded-2xl outline-0 focus:border-2 focus:border-indigo-500 ">
+                     -->
+                    <form class="md:w-64 w-full mt-2">   
+                        <label for="search" class="block mb-2.5 text-sm font-medium text-heading sr-only "></label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none">
+                                <svg class="w-4 h-4 text-body" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="m21 21-3.5-3.5M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z"/></svg>
+                            </div>
+                            <input type="search" id="search" class="block w-full p-3 ps-9 bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand shadow-xs placeholder:text-body" placeholder="enter email" required />
+                            <button type="button" class="absolute end-1.5 bottom-1.5 text-white bg-indigo-500 hover:bg-indigo-700 box-border border border-transparent focus:ring-4 focus:ring-indigo-200 shadow-xs font-medium leading-5 rounded text-xs px-3 py-1.5 focus:outline-none">submit</button>
+                        </div>
+                    </form>
+
+                </div>
+                <div class=" basis-1/2">
+                    <img src="https://img.freepik.com/free-photo/from-pins-map_23-2147793520.jpg?semt=ais_incoming&w=740&q=80"
+                        class="rounded-3xl object-cover h-70 w-full">
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- contact us end -->
+
+
+    <!-- footer start-->
+    <section class="">
+        <div class="container  mb-10 mx-auto">
+            <p class="text-center">&copy;copyright and all right reserved by local dubai interment</p>
+        </div>
+    </section>
+    <!-- footer end -->
+
+    <!-- flowbite link -->
+    <script src="../node_modules/flowbite/dist/flowbite.min.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,1 @@
+{"scripts":{"watch":"npx @tailwindcss/cli -i ./src/input.css -o ./dist/output.css --watch"},"dependencies":{"@tailwindcss/cli":"^4.2.2","flowbite":"^4.0.1","tailwindcss":"^4.2.2"},"editor.quickSuggestions":{"strings":true}}
